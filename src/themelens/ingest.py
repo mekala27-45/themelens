@@ -120,6 +120,9 @@ def load_json(content: str) -> list[Response]:
         return rows_to_responses(rows)
     if isinstance(parsed, dict) and isinstance(parsed.get("responses"), list):
         parsed = parsed["responses"]
+    elif isinstance(parsed, dict):
+        # A single JSON Lines record is also a valid JSON document.
+        parsed = [parsed]
     if not isinstance(parsed, list):
         raise InputError("json input must be a list of responses or json lines")
     return rows_to_responses(parsed)

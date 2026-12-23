@@ -96,7 +96,7 @@ seed theme assignment accuracy 1.000 across 32 labeled responses, emergent
 recall 1.000, sentiment cases 1.000 including negation, redaction complete in
 quotes, pricing trend direction and segment gap recovered, small sample
 warnings present, and 5 of 5 invalid inputs refused. The unit suite holds
-28 tests across ingest, redaction, sentiment, themes, analysis, and exports.
+Tests cover ingest, redaction, sentiment, themes, analysis, and exports.
 
 ## Architecture
 
@@ -119,7 +119,10 @@ same input, same report, byte for byte.
   warning tells you when the lexicon is missing the conversation.
 - Emergent labels come from top terms, so they read like keywords, not
   polished theme names. That is deliberate: the label shows its evidence.
-- English text only. Redaction covers common contact patterns, not names.
+- English text only. Matched contact details are masked before free-text
+  analysis. Names can still appear. Check quotes and use non-sensitive
+  segment, period and theme labels before sharing a report. The Python
+  analysis object retains the original responses in memory.
 
 ## Roadmap
 

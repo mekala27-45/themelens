@@ -1,8 +1,9 @@
 from __future__ import annotations
 
+import math
 from collections import Counter
 
-from .text import content_tokens, cosine, stem, tfidf_vectors
+from .text import content_tokens, stem, tfidf_vectors
 
 DEFAULT_SEED_THEMES: dict[str, tuple[str, ...]] = {
     "pricing": ("price", "pricing", "cost", "expensive", "cheap", "discount", "billing", "bill", "charge", "refund", "plan", "subscription", "invoice", "fee"),
@@ -66,21 +67,27 @@ def cluster_emergent(
         return {}
     vectors = tfidf_vectors([docs[i] for i in indexes])
     clusters: list[list[int]] = []
-    centroids: list[dict[str, float]] = []
+    # The direction of a centroid is the direction of the vector sum.
+    # Keep its norm separately so every member has equal weight.
+    totals: list[dict[str, float]] = []
+    squared_norms: list[float] = []
     for position, vector in enumerate(vectors):
         placed = False
-        for slot, centroid in enumerate(centroids):
-            if cosine(vector, centroid) >= threshold:
+        length_sq = sum(x * x for x in vector.values())
+        for slot, total in enumerate(totals):
+            dot = sum(value * total.get(term, 0.0) for term, value in vector.items())
+            norm = math.sqrt(length_sq * squared_norms[slot])
+            if norm and dot / norm >= threshold:
                 clusters[slot].append(position)
-                merged = Counter(centroid)
                 for term, value in vector.items():
-                    merged[term] += value / len(clusters[slot])
-                centroids[slot] = dict(merged)
+                    total[term] = total.get(term, 0.0) + value
+                squared_norms[slot] += 2 * dot + length_sq
                 placed = True
                 break
         if not placed:
             clusters.append([position])
-            centroids.append(dict(vector))
+            totals.append(dict(vector))
+            squared_norms.append(length_sq)
     assignment: dict[int, str] = {}
     for members in clusters:
         if len(members) < min_cluster:
