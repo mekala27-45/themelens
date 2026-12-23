@@ -1,0 +1,254 @@
+[
+  {
+    "id": "s01",
+    "text": "The price went up again and the billing charge feels expensive for a small team.",
+    "segment": "free",
+    "period": "2026-10",
+    "rating": 4
+  },
+  {
+    "id": "s02",
+    "text": "Pricing is confusing, the invoice never matches the plan cost I expected.",
+    "segment": "free",
+    "period": "2026-10",
+    "rating": 3
+  },
+  {
+    "id": "s03",
+    "text": "Good value overall, the discount made the subscription cost easy to justify.",
+    "segment": "pro",
+    "period": "2026-10",
+    "rating": 8
+  },
+  {
+    "id": "s04",
+    "text": "Another price increase. The monthly fee is now too expensive, reach me at sam@example.com about a refund.",
+    "segment": "free",
+    "period": "2026-11",
+    "rating": 2
+  },
+  {
+    "id": "s05",
+    "text": "Billing charged me twice this month and the refund process is painful.",
+    "segment": "free",
+    "period": "2026-11",
+    "rating": 2
+  },
+  {
+    "id": "s06",
+    "text": "The new pricing tiers are clear and the annual discount is great.",
+    "segment": "pro",
+    "period": "2026-11",
+    "rating": 9
+  },
+  {
+    "id": "s07",
+    "text": "Cost keeps climbing while the plan adds nothing. Expensive and frustrating.",
+    "segment": "free",
+    "period": "2026-11",
+    "rating": 3
+  },
+  {
+    "id": "s08",
+    "text": "Please explain the invoice fee, the charge on my bill makes no sense.",
+    "segment": "free",
+    "period": "2026-11",
+    "rating": 4
+  },
+  {
+    "id": "s09",
+    "text": "Signup was smooth and the setup guide got our team started in minutes.",
+    "segment": "free",
+    "period": "2026-10",
+    "rating": 9
+  },
+  {
+    "id": "s10",
+    "text": "Onboarding tutorial is clear, welcome flow made first setup easy.",
+    "segment": "pro",
+    "period": "2026-10",
+    "rating": 9
+  },
+  {
+    "id": "s11",
+    "text": "Install took forever and the first setup steps were confusing.",
+    "segment": "free",
+    "period": "2026-10",
+    "rating": 4
+  },
+  {
+    "id": "s12",
+    "text": "The welcome guide is helpful, activation felt simple and fast.",
+    "segment": "free",
+    "period": "2026-11",
+    "rating": 8
+  },
+  {
+    "id": "s13",
+    "text": "Setup stalled at the invite step, onboarding needs a better tutorial.",
+    "segment": "pro",
+    "period": "2026-11",
+    "rating": 5
+  },
+  {
+    "id": "s14",
+    "text": "Great first run experience, signup to started in one sitting.",
+    "segment": "free",
+    "period": "2026-11",
+    "rating": 9
+  },
+  {
+    "id": "s15",
+    "text": "Pages load fast now, speed improved a lot this month.",
+    "segment": "pro",
+    "period": "2026-10",
+    "rating": 9
+  },
+  {
+    "id": "s16",
+    "text": "The dashboard is slow, loading takes ages and clicks lag badly.",
+    "segment": "free",
+    "period": "2026-10",
+    "rating": 3
+  },
+  {
+    "id": "s17",
+    "text": "Search feels fast and latency is low even on big workspaces.",
+    "segment": "pro",
+    "period": "2026-11",
+    "rating": 8
+  },
+  {
+    "id": "s18",
+    "text": "Slow loading again, the app will freeze and timeout on reports.",
+    "segment": "free",
+    "period": "2026-11",
+    "rating": 2
+  },
+  {
+    "id": "s19",
+    "text": "Performance is solid, load times are quick across the board.",
+    "segment": "pro",
+    "period": "2026-11",
+    "rating": 8
+  },
+  {
+    "id": "s20",
+    "text": "Support agent answered my ticket quickly and resolved everything. Call me at 555-014-2288 if needed.",
+    "segment": "free",
+    "period": "2026-10",
+    "rating": 10
+  },
+  {
+    "id": "s21",
+    "text": "Help chat response was friendly and the agent solved it in one go.",
+    "segment": "pro",
+    "period": "2026-10",
+    "rating": 9
+  },
+  {
+    "id": "s22",
+    "text": "Support never replied to my email, ticket sat open for a week.",
+    "segment": "free",
+    "period": "2026-11",
+    "rating": 2
+  },
+  {
+    "id": "s23",
+    "text": "Excellent support, fast answer and the agent followed up after.",
+    "segment": "pro",
+    "period": "2026-11",
+    "rating": 10
+  },
+  {
+    "id": "s24",
+    "text": "Waiting on support again, chat response is slow and unhelpful.",
+    "segment": "free",
+    "period": "2026-11",
+    "rating": 3
+  },
+  {
+    "id": "s25",
+    "text": "The app crashed twice and sync lost my edits, data gone.",
+    "segment": "pro",
+    "period": "2026-10",
+    "rating": 2
+  },
+  {
+    "id": "s26",
+    "text": "A bug broke exports and the error message gave no clue.",
+    "segment": "free",
+    "period": "2026-10",
+    "rating": 3
+  },
+  {
+    "id": "s27",
+    "text": "No crashes this month, sync is reliable and nothing is lost.",
+    "segment": "pro",
+    "period": "2026-11",
+    "rating": 8
+  },
+  {
+    "id": "s28",
+    "text": "Another outage, the service was down and my data failed to save.",
+    "segment": "free",
+    "period": "2026-11",
+    "rating": 2
+  },
+  {
+    "id": "s29",
+    "text": "The interface is intuitive, navigation is simple and buttons are clear.",
+    "segment": "free",
+    "period": "2026-10",
+    "rating": 9
+  },
+  {
+    "id": "s30",
+    "text": "Dashboard layout is clunky, finding settings is confusing.",
+    "segment": "pro",
+    "period": "2026-10",
+    "rating": 4
+  },
+  {
+    "id": "s31",
+    "text": "Clean design, the new layout makes navigation easy.",
+    "segment": "free",
+    "period": "2026-11",
+    "rating": 8
+  },
+  {
+    "id": "s32",
+    "text": "Interface feels polished and the dashboard is simple to scan.",
+    "segment": "pro",
+    "period": "2026-11",
+    "rating": 9
+  },
+  {
+    "id": "s33",
+    "text": "Need spreadsheet export of quarterly numbers for finance review meetings.",
+    "segment": "pro",
+    "period": "2026-10",
+    "rating": 6
+  },
+  {
+    "id": "s34",
+    "text": "Spreadsheet export would help finance reconcile quarterly numbers faster.",
+    "segment": "pro",
+    "period": "2026-11",
+    "rating": 6
+  },
+  {
+    "id": "s35",
+    "text": "Export to spreadsheet for quarterly finance numbers is still missing.",
+    "segment": "free",
+    "period": "2026-11",
+    "rating": 5
+  },
+  {
+    "id": "s36",
+    "text": "Finance keeps asking for spreadsheet export of the quarterly numbers.",
+    "segment": "pro",
+    "period": "2026-11",
+    "rating": 6
+  }
+]
