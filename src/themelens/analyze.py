@@ -18,10 +18,16 @@ def _quote(text: str, limit: int = 220) -> str:
     return text if len(text) <= limit else text[: limit - 3].rstrip() + "..."
 
 
+def _analysis_text(cleaned: str) -> str:
+    # Placeholders such as [email] would themselves score as support terms.
+    return re.sub(r"\[(?:email|phone|link|id)\]", " ", cleaned)
+
+
 def analyze(responses: list[Response], config: Config | None = None) -> Analysis:
     config = config or Config()
     seed_themes = config.seed_themes or DEFAULT_SEED_THEMES
-    docs = [content_tokens(r.text) for r in responses]
+    masked = [redact(r.text) for r in responses]
+    docs = [content_tokens(_analysis_text(text)) for text, _ in masked]
     seed_hits = assign_seed_themes(docs, seed_themes)
     unseeded = [i for i, hit in enumerate(seed_hits) if not hit[0]]
     emergent = cluster_emergent(docs, unseeded, config.min_emergent_cluster)
@@ -33,8 +39,8 @@ def analyze(responses: list[Response], config: Config | None = None) -> Analysis
             theme = emergent.get(i, "unclassified")
             score = 0.0
             matched = ()
-        sentiment, label = score_sentiment(response.text)
-        cleaned, redactions = redact(response.text)
+        cleaned, redactions = masked[i]
+        sentiment, label = score_sentiment(_analysis_text(cleaned))
         scored.append(ScoredResponse(response, theme, score, matched, sentiment, label, cleaned, redactions))
 
     total = len(scored)
@@ -48,9 +54,10 @@ def analyze(responses: list[Response], config: Config | None = None) -> Analysis
         term_counts: Counter[str] = Counter()
         surface: dict[str, Counter[str]] = defaultdict(Counter)
         for item in items:
-            stems = set(content_tokens(item.response.text))
+            words = _analysis_text(item.redacted_text)
+            stems = set(content_tokens(words))
             term_counts.update(stems)
-            for word in re.findall(r"[a-z][a-z'-]*", item.response.text.lower()):
+            for word in re.findall(r"[a-z][a-z'-]*", words.lower()):
                 if stem(word) in stems:
                     surface[stem(word)][word.strip("'-")] += 1
         top_terms = tuple(
