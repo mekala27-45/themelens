@@ -1,0 +1,6 @@
+{
+  "min_emergent_cluster": 3,
+  "small_sample_threshold": 30,
+  "small_theme_threshold": 10,
+  "max_quotes_per_theme": 3
+}

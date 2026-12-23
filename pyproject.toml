@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "themelens"
+version = "0.1.0"
+description = "Customer survey theme analyser with redaction, sentiment by theme, emergent clustering, and trend comparison"
+requires-python = ">=3.11"
+dependencies = []
+
+[project.scripts]
+themelens = "themelens.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

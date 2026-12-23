@@ -1,0 +1,37 @@
+id,text,segment,date,rating
+s01,The price went up again and the billing charge feels expensive for a small team.,free,2026-10-15,4
+s02,"Pricing is confusing, the invoice never matches the plan cost I expected.",free,2026-10-15,3
+s03,"Good value overall, the discount made the subscription cost easy to justify.",pro,2026-10-15,8
+s04,"Another price increase. The monthly fee is now too expensive, reach me at sam@example.com about a refund.",free,2026-11-15,2
+s05,Billing charged me twice this month and the refund process is painful.,free,2026-11-15,2
+s06,The new pricing tiers are clear and the annual discount is great.,pro,2026-11-15,9
+s07,Cost keeps climbing while the plan adds nothing. Expensive and frustrating.,free,2026-11-15,3
+s08,"Please explain the invoice fee, the charge on my bill makes no sense.",free,2026-11-15,4
+s09,Signup was smooth and the setup guide got our team started in minutes.,free,2026-10-15,9
+s10,"Onboarding tutorial is clear, welcome flow made first setup easy.",pro,2026-10-15,9
+s11,Install took forever and the first setup steps were confusing.,free,2026-10-15,4
+s12,"The welcome guide is helpful, activation felt simple and fast.",free,2026-11-15,8
+s13,"Setup stalled at the invite step, onboarding needs a better tutorial.",pro,2026-11-15,5
+s14,"Great first run experience, signup to started in one sitting.",free,2026-11-15,9
+s15,"Pages load fast now, speed improved a lot this month.",pro,2026-10-15,9
+s16,"The dashboard is slow, loading takes ages and clicks lag badly.",free,2026-10-15,3
+s17,Search feels fast and latency is low even on big workspaces.,pro,2026-11-15,8
+s18,"Slow loading again, the app will freeze and timeout on reports.",free,2026-11-15,2
+s19,"Performance is solid, load times are quick across the board.",pro,2026-11-15,8
+s20,Support agent answered my ticket quickly and resolved everything. Call me at 555-014-2288 if needed.,free,2026-10-15,10
+s21,Help chat response was friendly and the agent solved it in one go.,pro,2026-10-15,9
+s22,"Support never replied to my email, ticket sat open for a week.",free,2026-11-15,2
+s23,"Excellent support, fast answer and the agent followed up after.",pro,2026-11-15,10
+s24,"Waiting on support again, chat response is slow and unhelpful.",free,2026-11-15,3
+s25,"The app crashed twice and sync lost my edits, data gone.",pro,2026-10-15,2
+s26,A bug broke exports and the error message gave no clue.,free,2026-10-15,3
+s27,"No crashes this month, sync is reliable and nothing is lost.",pro,2026-11-15,8
+s28,"Another outage, the service was down and my data failed to save.",free,2026-11-15,2
+s29,"The interface is intuitive, navigation is simple and buttons are clear.",free,2026-10-15,9
+s30,"Dashboard layout is clunky, finding settings is confusing.",pro,2026-10-15,4
+s31,"Clean design, the new layout makes navigation easy.",free,2026-11-15,8
+s32,Interface feels polished and the dashboard is simple to scan.,pro,2026-11-15,9
+s33,Need spreadsheet export of quarterly numbers for finance review meetings.,pro,2026-10-15,6
+s34,Spreadsheet export would help finance reconcile quarterly numbers faster.,pro,2026-11-15,6
+s35,Export to spreadsheet for quarterly finance numbers is still missing.,free,2026-11-15,5
+s36,Finance keeps asking for spreadsheet export of the quarterly numbers.,pro,2026-11-15,6

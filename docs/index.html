@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>themelens live demo</title>
+<meta name="description" content="Customer survey theme analyser with redaction, sentiment by theme, emergent clustering, and trend comparison.">
+<style>
+:root{--ink:#221631;--muted:#6b5b7d;--card:#fff;--line:#eadff5;--violet:#7c3aed;--rose:#e11d78;--amber:#f59e0b;--mint:#0d9488;--shadow:0 18px 40px rgba(60,20,110,.14)}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:linear-gradient(180deg,#faf5ff,#fff7ed 55%,#fdf2f8)}
+.hero{position:relative;overflow:hidden;background:linear-gradient(120deg,#2e1065,#7c3aed 45%,#e11d78 78%,#f59e0b);color:#fff;padding:3.2rem 1.25rem 5.5rem}
+.hero::before,.hero::after{content:"";position:absolute;border-radius:50%;filter:blur(2px);opacity:.5}
+.hero::before{width:340px;height:340px;background:radial-gradient(circle,#fbbf24,transparent 65%);top:-140px;right:-60px;animation:float 9s ease-in-out infinite}
+.hero::after{width:260px;height:260px;background:radial-gradient(circle,#2dd4bf,transparent 65%);bottom:-130px;left:-40px;animation:float 11s ease-in-out infinite reverse}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(22px)}}
+.wrap{max-width:1080px;margin:0 auto;position:relative;z-index:1}
+.eyebrow{display:inline-block;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.4);padding:.3rem .8rem;border-radius:999px;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase}
+h1{font-size:clamp(2.6rem,7vw,4.4rem);margin:.7rem 0 .4rem;letter-spacing:-.02em}
+.lede{font-size:clamp(1.05rem,2.6vw,1.35rem);max-width:42rem;line-height:1.5;margin:0}
+.badges{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.4rem}
+.badges span{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:.35rem .85rem;font-size:.85rem}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1rem;margin:-3.4rem auto 0;padding:0 1.25rem;max-width:1080px;position:relative;z-index:2}
+.stat{background:var(--card);border-radius:18px;box-shadow:var(--shadow);padding:1.1rem 1.2rem;border:1px solid var(--line)}
+.stat b{display:block;font-size:1.9rem;background:linear-gradient(90deg,var(--violet),var(--rose));-webkit-background-clip:text;background-clip:text;color:transparent}
+.stat span{color:var(--muted);font-size:.9rem}
+main{max-width:1080px;margin:0 auto;padding:2rem 1.25rem 3rem}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);padding:1.4rem;margin-bottom:1.4rem}
+h2{margin:.1rem 0 .6rem;font-size:1.5rem}
+.sub{color:var(--muted);line-height:1.55;margin:.2rem 0 1rem}
+.controls{display:flex;flex-wrap:wrap;gap:.55rem;margin-bottom:1.1rem}
+.controls button{border:2px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:.55rem 1.1rem;font-size:.95rem;cursor:pointer;transition:transform .15s,background .15s,color .15s}
+.controls button:hover{transform:translateY(-2px)}
+.controls button[aria-pressed="true"]{background:linear-gradient(90deg,var(--violet),var(--rose));color:#fff;border-color:transparent}
+button:focus-visible,a:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1rem}
+.theme{border:1px solid var(--line);border-radius:18px;padding:1.1rem;background:linear-gradient(180deg,#fff,#fdfaff);transition:transform .15s,box-shadow .15s}
+.theme:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+.theme h3{margin:0 0 .2rem;font-size:1.12rem;text-transform:capitalize}
+.kind{font-size:.72rem;letter-spacing:.07em;text-transform:uppercase;color:#fff;border-radius:999px;padding:.18rem .6rem;vertical-align:middle;margin-left:.4rem}
+.kind.seed{background:var(--violet)}.kind.emergent{background:var(--amber);color:#451a03}
+.meta{color:var(--muted);font-size:.88rem;margin:.35rem 0 .7rem}
+.bar{height:12px;border-radius:999px;background:#f3e8ff;overflow:hidden;margin:.35rem 0 .2rem}
+.bar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--violet),var(--rose),var(--amber));width:0;transition:width .7s cubic-bezier(.2,.8,.2,1)}
+.bar.sent i{background:linear-gradient(90deg,#f43f5e,#f59e0b,#10b981)}
+.barlabel{display:flex;justify-content:space-between;font-size:.82rem;color:var(--muted)}
+.terms{display:flex;flex-wrap:wrap;gap:.35rem;margin:.7rem 0}
+.terms span{background:#f5f0ff;border:1px solid var(--line);border-radius:999px;padding:.15rem .6rem;font-size:.8rem}
+blockquote{margin:.55rem 0;padding:.55rem .8rem;border-left:4px solid var(--rose);background:#fdf2f8;border-radius:0 12px 12px 0;font-size:.92rem;line-height:1.45}
+.trend{display:grid;gap:.55rem}
+.trow{display:grid;grid-template-columns:150px 1fr 84px;align-items:center;gap:.8rem;font-size:.92rem}
+.tbar{height:16px;background:#f3e8ff;border-radius:999px;position:relative;overflow:hidden}
+.tbar i{position:absolute;inset:0 auto 0 0;border-radius:999px;background:linear-gradient(90deg,var(--mint),#2dd4bf);transition:width .7s}
+.delta{font-weight:700}.up{color:#be123c}.down{color:var(--mint)}
+.warn{background:#fffbeb;border:1px solid #fde68a;border-radius:14px;padding:.9rem 1.1rem;line-height:1.55}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:1rem}
+.step{border:1px solid var(--line);border-radius:16px;padding:1rem;background:#fff}
+.step b{color:var(--violet)}
+code{background:#2e1065;color:#fde68a;border-radius:8px;padding:.15rem .45rem;font-size:.88rem}
+footer{text-align:center;color:var(--muted);padding:0 1rem 2.5rem}
+footer a{color:var(--violet);font-weight:700}
+@media (max-width:560px){.trow{grid-template-columns:104px 1fr 70px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <span class="eyebrow">Survey theme analyser</span>
+    <h1>themelens</h1>
+    <p class="lede">Free text survey responses grouped into themes, with sentiment per theme, redacted quotes, emergent clusters, and trend comparison across periods and segments.</p>
+    <div class="badges"><span>Python standard library</span><span>Offline and deterministic</span><span>Redaction before quotes</span><span>Small sample warnings</span></div>
+  </div>
+</header>
+
+<section class="stats" aria-label="Sample summary">
+  <div class="stat"><b>36</b><span>responses analysed</span></div>
+  <div class="stat"><b>7</b><span>themes found, 1 emergent</span></div>
+  <div class="stat"><b>+0.02</b><span>mean sentiment, 16 positive to 14 negative</span></div>
+  <div class="stat"><b>2</b><span>contact details redacted</span></div>
+</section>
+
+<main>
+  <section class="panel">
+    <h2>Theme cards</h2>
+    <p class="sub">Sample survey with six seed themes and one emergent export theme nobody seeded. Switch the view to compare segments and periods. Shares and sentiment recompute from the sample run.</p>
+    <div class="controls" role="group" aria-label="Choose view">
+      <button data-view="all" aria-pressed="true">Overall</button>
+      <button data-view="free" aria-pressed="false">Free segment</button>
+      <button data-view="pro" aria-pressed="false">Pro segment</button>
+      <button data-view="2026-10" aria-pressed="false">October</button>
+      <button data-view="2026-11" aria-pressed="false">November</button>
+    </div>
+    <p class="sub" id="viewnote" aria-live="polite"></p>
+    <div class="grid" id="themes"></div>
+  </section>
+
+  <section class="panel">
+    <h2>Trend, October to November</h2>
+    <p class="sub">Share of responses per theme. The emergent export theme and pricing both climb, which is where a product team would look first.</p>
+    <div class="trend" id="trend"></div>
+    <p class="warn">Small sample warning: October holds 15 responses and November holds 21, both below the 30 response threshold. The report flags this instead of printing false precision.</p>
+  </section>
+
+  <section class="panel">
+    <h2>How it works</h2>
+    <div class="steps">
+      <div class="step"><b>1. Ingest and refuse</b><p>CSV, JSON, or JSON lines with flexible column names. Invalid input is refused with every problem listed at once.</p></div>
+      <div class="step"><b>2. Redact first</b><p>Emails, phone numbers, and account identifiers are masked before any quote is selected.</p></div>
+      <div class="step"><b>3. Seed, then cluster</b><p>Lexicon seed themes claim what they know. TF-IDF clustering finds the repeated request nobody seeded.</p></div>
+      <div class="step"><b>4. Sentiment with negation</b><p>Not good reads negative. Not bad reads mildly positive. Intensifiers scale the score.</p></div>
+    </div>
+    <p class="sub" style="margin-top:1.1rem">Run it locally: <code>PYTHONPATH=src python3 -m themelens demo</code> then <code>PYTHONPATH=src python3 -m themelens analyze examples/survey.csv --out report</code></p>
+  </section>
+</main>
+
+<footer>Built by Ajay Mekala. Source and documentation: <a href="https://github.com/mekala27-45/themelens">github.com/mekala27-45/themelens</a></footer>
+
+<script>
+const THEMES=[
+{name:"pricing",kind:"seed",terms:["billing","cost","expensive","charge","discount","fee"],quotes:["Pricing is confusing, the invoice never matches the plan cost I expected.","Another price increase. The monthly fee is now too expensive, reach me at [email] about a refund."],views:{all:[8,22.2,-0.25],free:[6,30.0,-0.54],pro:[2,12.5,0.63],"2026-10":[3,20.0,-0.17],"2026-11":[5,23.8,-0.30]}},
+{name:"onboarding",kind:"seed",terms:["setup","first","guide","onboarding","signup","started"],quotes:["Onboarding tutorial is clear, welcome flow made first setup easy.","Signup was smooth and the setup guide got our team started in minutes."],views:{all:[6,16.7,0.42],free:[4,20.0,0.38],pro:[2,12.5,0.50],"2026-10":[3,20.0,0.17],"2026-11":[3,14.3,0.67]}},
+{name:"performance",kind:"seed",terms:["load","fast","slow","latency","freeze","timeout"],quotes:["Slow loading again, the app will freeze and timeout on reports.","Pages load fast now, speed improved a lot this month."],views:{all:[5,13.9,0.10],free:[2,10.0,-0.50],pro:[3,18.8,0.50],"2026-10":[2,13.3,0.00],"2026-11":[3,14.3,0.17]}},
+{name:"support",kind:"seed",terms:["support","agent","answer","chat","response","ticket"],quotes:["Support agent answered my ticket quickly and resolved everything. Call me at [phone] if needed.","Waiting on support again, chat response is slow and unhelpful."],views:{all:[5,13.9,0.15],free:[3,15.0,-0.17],pro:[2,12.5,0.63],"2026-10":[2,13.3,0.25],"2026-11":[3,14.3,0.08]}},
+{name:"emergent: export finance number",kind:"emergent",terms:["export","finance","numbers","quarterly","spreadsheet"],quotes:["Export to spreadsheet for quarterly finance numbers is still missing.","Finance keeps asking for spreadsheet export of the quarterly numbers."],views:{all:[4,11.1,-0.13],free:[1,5.0,-0.50],pro:[3,18.8,0.00],"2026-10":[1,6.7,0.00],"2026-11":[3,14.3,-0.17]}},
+{name:"reliability",kind:"seed",terms:["crashed","data","lost","sync","outage","bug"],quotes:["The app crashed twice and sync lost my edits, data gone.","No crashes this month, sync is reliable and nothing is lost."],views:{all:[4,11.1,-0.38],free:[2,10.0,-0.50],pro:[2,12.5,-0.25],"2026-10":[2,13.3,-0.75],"2026-11":[2,9.5,0.00]}},
+{name:"usability",kind:"seed",terms:["dashboard","interface","layout","navigation","simple","buttons"],quotes:["The interface is intuitive, navigation is simple and buttons are clear.","Dashboard layout is clunky, finding settings is confusing."],views:{all:[4,11.1,0.25],free:[2,10.0,0.50],pro:[2,12.5,0.00],"2026-10":[2,13.3,0.00],"2026-11":[2,9.5,0.50]}}
+];
+const NOTES={all:"All 36 responses. Pricing leads and leans negative, onboarding is the bright spot.",free:"Free segment, 20 responses. Pricing is 30.0% of everything free users mention, at -0.54 sentiment.",pro:"Pro segment, 16 responses. The emergent export request and performance praise concentrate here.","2026-10":"October, 15 responses. Reliability sentiment bottoms out at -0.75.","2026-11":"November, 21 responses. Export requests and pricing both climb while onboarding sentiment jumps."};
+const grid=document.getElementById("themes"),note=document.getElementById("viewnote");
+function render(view){
+  note.textContent=NOTES[view];
+  const rows=[...THEMES].sort((a,b)=>b.views[view][1]-a.views[view][1]||a.name.localeCompare(b.name));
+  grid.innerHTML=rows.map(t=>{
+    const [n,share,sent]=t.views[view];
+    const sentPct=Math.round((sent+1)/2*100);
+    return `<article class="theme"><h3>${t.name}<span class="kind ${t.kind}">${t.kind}</span></h3>
+    <p class="meta">${n} responses in this view</p>
+    <div class="barlabel"><span>share</span><span>${share.toFixed(1)}%</span></div>
+    <div class="bar"><i data-w="${share*2.6}"></i></div>
+    <div class="barlabel"><span>sentiment</span><span>${sent>=0?"+":""}${sent.toFixed(2)}</span></div>
+    <div class="bar sent"><i data-w="${sentPct}"></i></div>
+    <div class="terms">${t.terms.map(x=>`<span>${x}</span>`).join("")}</div>
+    ${t.quotes.map(q=>`<blockquote>${q}</blockquote>`).join("")}</article>`;
+  }).join("");
+  requestAnimationFrame(()=>document.querySelectorAll(".bar i").forEach(el=>el.style.width=Math.min(100,el.dataset.w)+"%"));
+}
+document.querySelectorAll(".controls button").forEach(btn=>btn.addEventListener("click",()=>{
+  document.querySelectorAll(".controls button").forEach(b=>b.setAttribute("aria-pressed","false"));
+  btn.setAttribute("aria-pressed","true");render(btn.dataset.view);
+}));
+render("all");
+const TREND=THEMES.map(t=>[t.name,t.views["2026-10"][1],t.views["2026-11"][1]]);
+document.getElementById("trend").innerHTML=TREND.map(([name,oct,nov])=>{
+  const d=nov-oct;
+  return `<div class="trow"><span style="text-transform:capitalize">${name}</span>
+  <div class="tbar"><i data-w="${nov*3.4}"></i></div>
+  <span class="delta ${d>=0?"up":"down"}">${d>=0?"+":""}${d.toFixed(1)} pts</span></div>`;
+}).join("");
+requestAnimationFrame(()=>document.querySelectorAll(".tbar i").forEach(el=>el.style.width=Math.min(100,el.dataset.w)+"%"));
+</script>
+</body>
+</html>
